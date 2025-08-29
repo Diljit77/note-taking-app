@@ -1,6 +1,7 @@
 import type{ Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import User from '../models/Usermodel.js';
+import { JWT_SECRET, JWT_EXPIRES_IN } from "../utils/config";
 
 import { sendOTPEmail } from '../utils/emailService.js';
 
@@ -67,11 +68,12 @@ export const verifyOTP = async (req: Request, res: Response): Promise<void> => {
     }
 
 
-    const token = jwt.sign(
-      { userId: user._id },
-      process.env.JWT_SECRET as string,
-      { expiresIn: process.env.JWT_EXPIRES_IN }
-    );
+const token = jwt.sign(
+  { userId: user._id },
+  JWT_SECRET,
+  { expiresIn: JWT_EXPIRES_IN } 
+);
+
 
     res.json({
       token,
